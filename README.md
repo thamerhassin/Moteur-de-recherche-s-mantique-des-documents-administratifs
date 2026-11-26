@@ -1,3 +1,7 @@
+IMPORTANT :Pour lancer le programmer il faut coller le dossier où les fichiers à vectoriser puis lire !!!!!!
+
+
+
 # Moteur-de-recherche-s-mantique-des-documents-administratifs
 
 Projet d'intelligence artificielle (Sujet 10) : rechercher des documents selon leur **signification**
