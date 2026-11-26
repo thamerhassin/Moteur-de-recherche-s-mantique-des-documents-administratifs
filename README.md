@@ -44,7 +44,7 @@ Question de l'utilisateur ──► Embedding de la question
 
 ```
 .
-├── moteur de recherche sématique des documents administratifs.py   # programme principal
+├── main.py   # programme principal
 ├── requirements.txt                                                # dépendances Python
 └── README.md                                                       # documentation
 ```
@@ -55,14 +55,7 @@ Prérequis : Python 3.10 à 3.12 (recommandé), pip, et une connexion Internet a
 (téléchargement du modèle, environ 470 Mo).
 
 ```bash
-git clone <url-du-depot>
-cd <nom-du-depot>
 
-python -m venv .venv
-# Windows (PowerShell) :
-.venv\Scripts\Activate.ps1
-# macOS / Linux :
-# source .venv/bin/activate
 
 python -m pip install -r requirements.txt
 ```
