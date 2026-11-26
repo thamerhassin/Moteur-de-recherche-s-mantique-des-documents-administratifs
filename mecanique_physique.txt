@@ -1,3 +1,0 @@
-La mécanique est la branche de la physique qui étudie le mouvement des corps et les forces qui agissent sur eux. 
-Isaac Newton a formulé trois lois fondamentales : le principe d'inertie, la relation entre force et accélération, et l'égalité de l'action et de la réaction. 
-Ces lois permettent de calculer la trajectoire d'une balle, la chute d'un objet ou le mouvement des planètes.
