@@ -1,4 +1,4 @@
-IMPORTANT :Pour lancer le programmer il faut coller le dossier où les fichiers à vectoriser puis lire !!!!!!
+Lance le script (python main.py), puis colle le chemin du dossier contenant tes documents (.txt, .pdf, .docx) afin qu'ils soient lus et vectorisés
 
 
 
