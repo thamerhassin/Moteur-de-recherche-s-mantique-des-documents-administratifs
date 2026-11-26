@@ -104,11 +104,8 @@ les évolutions prévues sont :
 | Lecture et extraction du texte (txt, pdf, docx) | Réalisé |
 | Calcul des embeddings | Réalisé |
 | Top-k résultats avec score de similarité | Réalisé (Top-3, extensible à Top-5) |
-| Index vectoriel FAISS ou ChromaDB | À faire (actuellement comparaison directe par `cos_sim`) |
-| Corpus de 20 documents avec métadonnées | À faire |
-| Extrait pertinent par résultat | À faire |
-| Comparaison avec une recherche par mots-clés (10 requêtes) | À faire |
-| Interface Streamlit | À faire |
+
+
 
 Limites techniques actuelles : chaque document est encodé en un seul vecteur (les longs documents sont tronqués par le modèle,
 environ 128 tokens), et l'index est recalculé à chaque lancement. Un découpage des documents en passages améliorerait la précision.
@@ -121,6 +118,6 @@ environ 128 tokens), et l'index est recalculé à chaque lancement. Un découpag
 
 ## 8. Auteur
 
-Nom Prénom : _à compléter_
-Formation / Module : _à compléter_
-Encadrant : _à compléter_
+Nom Prénom : Hassin Thamer,Jridi Mohamed Zakaria
+
+Encadrant :Imene Ghrissi
