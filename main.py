@@ -62,30 +62,31 @@ else:
     for nom, texte in documents.items():
         print(nom, "->", texte[:80])
 
-    modele = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+if not documents:
+        print("Aucun document exploitable trouvé.")
+    else:
+        modele = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
 
-    noms = list(documents.keys())
-    textes = list(documents.values())
-    vecteurs_documents = modele.encode(textes)
+        noms = list(documents.keys())
+        textes = list(documents.values())
+        vecteurs_documents = modele.encode(textes)
 
-    print("Embeddings calculés pour", len(noms), "documents")
+        print("Embeddings calculés pour", len(noms), "documents")
 
-    while True:
-        question = input("\nVotre question (ou 'q' pour quitter) : ")
-        if question == "q":
-            break
+        while True:
+            question = input("\nVotre question (ou 'q' pour quitter) : ").strip()
+            if question.lower() == "q":
+                break
+            if not question:
+                continue
 
-        vecteur_question = modele.encode(question)
-        scores = util.cos_sim(vecteur_question, vecteurs_documents)[0]
+            vecteur_question = modele.encode(question)
+            scores = util.cos_sim(vecteur_question, vecteurs_documents)[0]
 
-        # afficher les 3 meilleurs documents avec leur score.
-        # Indice : sorted(zip(noms, scores), key=lambda x: x[1], reverse=True)
-        # donne la liste triée du meilleur au moins bon.
-        ...
-    resultats = sorted(zip(noms, scores), key=lambda x: x[1], reverse=True)
-    for nom, score in resultats[:3]:
-        print(f"{score:.2f}  {nom}")
-
+            resultats = sorted(zip(noms, scores), key=lambda x: x[1], reverse=True)
+            print("\nTop 3 des documents :")
+            for nom, score in resultats[:3]:
+                print(f"{float(score):.2f}  {nom}")
 
 
 
