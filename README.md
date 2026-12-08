@@ -41,3 +41,8 @@ L’onglet **Comparaison** teste 10 requêtes avec la recherche sémantique et l
 - Les PDF scannés (images) ne sont pas lus.
 - Les négations peuvent être mal comprises.
 - L’évaluation porte sur un petit corpus et seulement 10 requêtes.
+
+
+Auteurs : 
+Hassin Thamer
+Jridi Mohamed Zakaria
