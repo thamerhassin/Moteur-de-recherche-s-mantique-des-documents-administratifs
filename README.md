@@ -15,7 +15,7 @@ Le code force le mode hors ligne (`HF_HUB_OFFLINE`). Au premier lancement sur un
 ## Lancement
 
 ```bash
-python -m streamlit run app_v2.py
+python -m streamlit run main.py
 ```
 
 Saisir ensuite le chemin du dossier contenant les documents (`.txt`, `.pdf`, `.docx`).
