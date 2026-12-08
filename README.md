@@ -1,120 +1,43 @@
-Lance le script (python main.py), puis colle le chemin du dossier contenant tes documents (.txt, .pdf, .docx) afin qu'ils soient lus et vectorisés
+# Moteur de recherche sémantique des documents administratifs
 
+Recherche des documents selon leur **signification**, et pas seulement selon des mots-clés.
 
-
-# Moteur-de-recherche-s-mantique-des-documents-administratifs
-
-Projet d'intelligence artificielle (Sujet 10) : rechercher des documents selon leur **signification**
-et non uniquement selon des mots-clés.
-
-> Exemple : la requête « documents nécessaires pour créer une entreprise » doit retrouver les documents
-> qui traitent de la création d'une société, même s'ils n'utilisent pas exactement ces mots.
-
-**Techniques utilisées :** embeddings de phrases (SentenceTransformers) et recherche vectorielle par similarité cosinus.
-
----
-
-## 1. Principe de fonctionnement
-
-```
-Dossier de documents (.txt, .pdf, .docx)
-        │  extraction du texte
-        ▼
-Textes bruts ──► Embeddings (modèle multilingue, vecteurs de dimension 384)
-                                      │
-Question de l'utilisateur ──► Embedding de la question
-                                      │
-                      Similarité cosinus question / documents
-                                      │
-                                      ▼
-                 Documents classés du plus proche au moins proche
-```
-
-1. **Lecture** : le programme parcourt un dossier et lit chaque fichier `.txt`, `.pdf` (pdfplumber) ou `.docx` (python-docx).
-2. **Vectorisation** : chaque document est transformé en vecteur avec le modèle
-   `paraphrase-multilingual-MiniLM-L12-v2`, qui comprend le français.
-3. **Requête** : la question de l'utilisateur est transformée en vecteur avec le même modèle.
-4. **Comparaison** : la similarité cosinus (`util.cos_sim`) mesure la proximité de sens entre la question et chaque document.
-5. **Affichage** : les documents sont triés par score décroissant (les 3 meilleurs sont affichés).
-
-## 2. Fonctionnalités actuelles
-
-- Lecture de documents aux formats `.txt`, `.pdf` et `.docx`
-- Interface en ligne de commande : saisie du dossier puis questions en boucle (`q` pour quitter)
-- Recherche sémantique multilingue (français inclus)
-- Affichage du score de similarité et du nom du document
-
-## 3. Structure du dépôt
-
-```
-.
-├── main.py   # programme principal
-├── requirements.txt                                                # dépendances Python
-└── README.md                                                       # documentation
-```
-
-## 4. Installation
-
-Prérequis : Python 3.10 à 3.12 (recommandé), pip, et une connexion Internet au premier lancement
-(téléchargement du modèle, environ 470 Mo).
+## Installation
 
 ```bash
-
-
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-## 5. Utilisation
+Bibliothèques : streamlit, sentence-transformers, pdfplumber, python-docx, faiss-cpu, pandas.
+
+Le code force le mode hors ligne (`HF_HUB_OFFLINE`). Au premier lancement sur une nouvelle machine, si le modèle n’est pas encore téléchargé, mettre cette ligne en commentaire et se connecter à Internet.
+
+## Lancement
 
 ```bash
-python "moteur de recherche sématique des documents administratifs.py"
+python -m streamlit run app_v2.py
 ```
 
-Le programme demande :
+Saisir ensuite le chemin du dossier contenant les documents (`.txt`, `.pdf`, `.docx`).
 
-1. le chemin du dossier contenant les documents à indexer ;
-2. une question (par exemple « mécanique automobile »), puis affiche les documents les plus proches ;
-3. `q` pour quitter.
+## Fonctionnement
 
-Format de l'affichage (les scores sont des valeurs de similarité cosinus entre -1 et 1) :
+1. Lecture et nettoyage des textes.
+2. Découpage en passages de 80 mots, avec un chevauchement de 20 mots.
+3. Calcul des embeddings avec `paraphrase-multilingual-MiniLM-L12-v2`.
+4. Indexation avec FAISS (similarité cosinus).
+5. Affichage des 5 meilleurs documents : titre, score et extrait.
 
-```
-Votre question (ou 'q' pour quitter) : automobile
-0.xx  Mécanique automobile.txt
-0.xx  Mécanique industrielle.txt
-0.xx  Mécanique classique.txt
-```
+## Corpus
 
-### Remarque sur le mode hors ligne
+20 passages administratifs **fictifs et simplifiés**, avec leurs métadonnées dans `metadata.csv` (fichier, titre, catégorie, source). Ils ne constituent pas des informations officielles.
 
-Le script active `HF_HUB_OFFLINE = "1"`, ce qui empêche tout accès à Internet.
-**Au tout premier lancement**, il faut mettre cette ligne en commentaire pour télécharger le modèle.
-Ensuite, le modèle est en cache local et la ligne peut être réactivée.
+## Évaluation
 
-## 6. Limites connues et perspectives
+L’onglet **Comparaison** teste 10 requêtes avec la recherche sémantique et la recherche par mots-clés (rang du document attendu, Top-1 et Top-5).
 
-Cette version est un prototype de recherche sémantique. Par rapport au cahier des charges du sujet,
-les évolutions prévues sont :
+## Limites
 
-| Élément du sujet | État |
-|---|---|
-| Lecture et extraction du texte (txt, pdf, docx) | Réalisé |
-| Calcul des embeddings | Réalisé |
-| Top-k résultats avec score de similarité | Réalisé (Top-3, extensible à Top-5) |
-
-
-
-Limites techniques actuelles : chaque document est encodé en un seul vecteur (les longs documents sont tronqués par le modèle,
-environ 128 tokens), et l'index est recalculé à chaque lancement. Un découpage des documents en passages améliorerait la précision.
-
-## 7. Technologies
-
-- [sentence-transformers](https://www.sbert.net/) : embeddings et similarité cosinus
-- [pdfplumber](https://github.com/jsvine/pdfplumber) : extraction de texte des PDF
-- [python-docx](https://python-docx.readthedocs.io/) : lecture des fichiers Word
-
-## 8. Auteur
-
-Nom Prénom : Hassin Thamer,Jridi Mohamed Zakaria
-
-Encadrant :Imene Ghrissi
+- Les PDF scannés (images) ne sont pas lus.
+- Les négations peuvent être mal comprises.
+- L’évaluation porte sur un petit corpus et seulement 10 requêtes.
