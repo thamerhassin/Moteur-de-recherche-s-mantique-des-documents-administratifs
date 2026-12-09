@@ -89,5 +89,5 @@ if dossier:
             scores = util.cos_sim(vecteur_question, vecteurs_documents)[0]
             resultats = sorted(zip(noms, scores), key=lambda x: x[1], reverse=True)
 
-            for nom, score in resultats[:3]:
+            for nom, score in resultats[:5]:
                 st.text(f"{float(score):.2f}  {nom}")
