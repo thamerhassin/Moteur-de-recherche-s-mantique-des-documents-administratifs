@@ -8,7 +8,7 @@ Recherche des documents selon leur **signification**, et pas seulement selon des
 pip install -r requirements.txt
 ```
 
-Bibliothèques : streamlit, sentence-transformers, pdfplumber, python-docx, faiss-cpu, pandas.
+Bibliothèques : streamlit, sentence-transformers, pdfplumber, python-docx.
 
 Le code force le mode hors ligne (`HF_HUB_OFFLINE`). Au premier lancement sur une nouvelle machine, si le modèle n’est pas encore téléchargé, mettre cette ligne en commentaire et se connecter à Internet.
 
